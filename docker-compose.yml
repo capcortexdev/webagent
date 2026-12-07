@@ -1,12 +1,14 @@
+version: '3.8'
+
 services:
-  web:
+  admin:
     build:
       context: .
-      dockerfile: Dockerfile
+      dockerfile: Dockerfile 
     image: brookfield-webagent:latest
     container_name: brookfield-webagent
     ports:
-      - "3005:80"
-    environment:
-      API_UPSTREAM: https://backendbrookfieldwebagent.avant-garde.ventures
-    restart: unless-stopped
+      - "3005:3005"
+    env_file:
+      - .env
+    restart: always

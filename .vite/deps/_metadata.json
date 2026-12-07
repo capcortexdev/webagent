@@ -1,0 +1,43 @@
+{
+  "hash": "c62fcd2d",
+  "configHash": "58702fa2",
+  "lockfileHash": "1ae6ec42",
+  "browserHash": "722417cf",
+  "optimized": {
+    "@ai-sdk/react": {
+      "src": "../../node_modules/@ai-sdk/react/dist/index.js",
+      "file": "@ai-sdk_react.js",
+      "fileHash": "1757f7f5",
+      "needsInterop": false
+    },
+    "ai": {
+      "src": "../../node_modules/ai/dist/index.js",
+      "file": "ai.js",
+      "fileHash": "b661838a",
+      "needsInterop": false
+    },
+    "react": {
+      "src": "../../node_modules/react/index.js",
+      "file": "react.js",
+      "fileHash": "355148f5",
+      "needsInterop": true
+    },
+    "react-dom/client": {
+      "src": "../../node_modules/react-dom/client.js",
+      "file": "react-dom_client.js",
+      "fileHash": "04f1278d",
+      "needsInterop": true
+    }
+  },
+  "chunks": {
+    "chunk-IKAKWU55": {
+      "file": "chunk-IKAKWU55.js"
+    },
+    "chunk-CBZINZAF": {
+      "file": "chunk-CBZINZAF.js"
+    },
+    "chunk-ILHRZGIS": {
+      "file": "chunk-ILHRZGIS.js"
+    }
+  }
+}
