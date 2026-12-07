@@ -1,0 +1,15 @@
+# Dependencies & build output
+node_modules/
+dist/
+
+# Environment files
+.env
+.env.*
+!.env.example
+
+# Logs, archives & OS files
+*.log
+*.zip
+npm-debug.log*
+.DS_Store
+Thumbs.db
