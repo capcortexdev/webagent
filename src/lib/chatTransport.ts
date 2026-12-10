@@ -376,6 +376,9 @@ export function createDotNetChatTransport(
         }))
         .filter((msg) => msg.content.trim().length > 0);
 
+      const latestUserMessage = [...chatMessages].reverse().find((msg) => msg.role === "user");
+      const payloadMessages = latestUserMessage ? [latestUserMessage] : [];
+
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: {
@@ -384,7 +387,7 @@ export function createDotNetChatTransport(
         },
         body: JSON.stringify({
           model,
-          messages: chatMessages,
+          messages: payloadMessages,
           temperature,
           stream,
           ...(body && typeof body === "object" ? body : {}),
