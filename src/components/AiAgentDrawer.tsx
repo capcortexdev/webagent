@@ -24,7 +24,7 @@ const INITIAL_MESSAGES: UIMessage[] = [
 ];
 
 export default function AiAgentDrawer({ isOpen, onClose, apiUrl }: AiAgentDrawerProps) {
-  const endpoint = apiUrl || import.meta.env.VITE_CHAT_API_URL || "/api/test/ragworkflow-website";
+  const endpoint = apiUrl || import.meta.env.VITE_CHAT_API_URL || "http://127.0.0.1:5401";
   const model = import.meta.env.VITE_CHAT_MODEL || "gpt-4o-mini";
   const rawTemp = import.meta.env.VITE_CHAT_TEMPERATURE?.trim();
   const parsedTemp = rawTemp ? Number(rawTemp) : NaN;

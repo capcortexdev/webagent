@@ -10,7 +10,7 @@ COPY tsconfig.json vite.config.js index.html ./
 COPY public ./public
 COPY src ./src
 
-ARG VITE_CHAT_API_URL=/api/test/ragworkflow-website
+ARG VITE_CHAT_API_URL=http://127.0.0.1:5401
 ARG VITE_CHAT_MODEL=gpt-4o-mini
 ARG VITE_CHAT_TEMPERATURE=0.2
 ARG VITE_CHAT_STREAM=false
