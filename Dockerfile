@@ -25,7 +25,7 @@ RUN npm run build
 # Stage 2: Serve static bundle with Nginx
 FROM nginx:1.27-alpine AS runner
 
-ENV API_UPSTREAM=https://backendbrookfieldwebagent.avant-garde.ventures \
+ENV API_UPSTREAM=http://172.17.0.1:5401 \
     NGINX_ENVSUBST_FILTER=API_UPSTREAM
 
 COPY --from=builder /app/dist /usr/share/nginx/html

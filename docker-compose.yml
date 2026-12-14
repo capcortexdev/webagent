@@ -8,5 +8,5 @@ services:
     ports:
       - "3005:80"
     environment:
-      API_UPSTREAM: https://backendbrookfieldwebagent.avant-garde.ventures
+      API_UPSTREAM: http://172.17.0.1:5401
     restart: unless-stopped
