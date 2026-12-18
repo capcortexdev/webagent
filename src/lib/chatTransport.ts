@@ -368,6 +368,7 @@ export function createDotNetChatTransport(
 
   return {
     async sendMessages({ messages, abortSignal, headers, body }) {
+      // Convert complete conversation history.
       const chatMessages = messages
         .filter((msg) => msg.id !== "welcome")
         .map((msg) => ({
@@ -376,21 +377,29 @@ export function createDotNetChatTransport(
         }))
         .filter((msg) => msg.content.trim().length > 0);
 
-      const latestUserMessage = [...chatMessages].reverse().find((msg) => msg.role === "user");
-      const payloadMessages = latestUserMessage ? [latestUserMessage] : [];
+      // Send ALL messages, not only the latest user message.
+      const payloadMessages = chatMessages;
+
+      console.log("========== SENDING CHAT HISTORY ==========");
+      payloadMessages.forEach((msg, index) => {
+        console.log(`${index + 1}. ${msg.role}: ${msg.content}`);
+      });
+      console.log("==========================================");
 
       const response = await fetch(apiUrl, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-          ...(headers instanceof Headers ? Object.fromEntries(headers.entries()) : headers),
+          ...(headers instanceof Headers
+            ? Object.fromEntries(headers.entries())
+            : headers),
         },
         body: JSON.stringify({
+          ...(body && typeof body === "object" ? body : {}),
           model,
           messages: payloadMessages,
           temperature,
           stream,
-          ...(body && typeof body === "object" ? body : {}),
         }),
         signal: abortSignal,
       });
@@ -427,8 +436,13 @@ export function createDotNetChatTransport(
       if (contentType.includes("application/json")) {
         const json = (await response.json()) as unknown;
         const { text, sources } = extractJsonReply(json);
+
         return createTextChunkStream(async (controller) => {
-          enqueueTextMessage(controller, text || "No response received from the assistant.", sources);
+          enqueueTextMessage(
+            controller,
+            text || "No response received from the assistant.",
+            sources
+          );
         });
       }
 
